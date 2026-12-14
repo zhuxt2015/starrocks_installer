@@ -3,7 +3,7 @@
 # 功能: StarRocks 集群安装部署
 # 说明:
 # 1. 包含启动命令
-# 2. 支持重复执行
+# 2. 拒绝覆盖已有部署和数据
 # 3. 配置文件修改采用非破坏性方式
 # 4. 修改FE root密码
 ###################################################
@@ -19,6 +19,8 @@ main() {
     read_config
     read_fe_config
     read_be_config
+    bootstrap_password=""
+    check_install_targets
     log_info "Starting $starrocks_version StarRocks installation ..."
 
     #下载安装包
@@ -37,7 +39,6 @@ main() {
         fi
         for frontend_host in "${frontend_hosts[@]}"; do
             log_info "Installing FE on $frontend_host"
-            stop_service "$frontend_host" "fe"
             distribute_install_file "$frontend_host"
             create_directories "$frontend_host" "fe"
             decompress_package "$frontend_host" "fe"
@@ -55,7 +56,6 @@ main() {
         IFS=',' read -ra BACKENDS <<< "$backend"
         for backend_host in "${BACKENDS[@]}"; do
             log_info "Installing BE on $backend_host"
-            stop_service "$backend_host" "be"
             distribute_install_file "$backend_host"
             create_directories "$backend_host" "be"
             decompress_package "$backend_host" "be"
@@ -69,15 +69,23 @@ main() {
     # 修改fe root帐号密码
     if [ -n "$fe_root_password" ];then
         log_info "Modifying fe root account password"
-        mysql --connect_timeout=5 -h "$leader" -uroot -P9030 -Ne "alter user root identified by '$fe_root_password'"
+        escaped_password=${fe_root_password//\\/\\\\}
+        escaped_password=${escaped_password//\'/\'\'}
+        printf '%s\n' "alter user root identified by '$escaped_password'" | mysql --connect_timeout=5 -h "$leader" -uroot -P"$query_port" -N
     fi
+    unset bootstrap_password
+    if [ -n "$fe_root_password" ]; then
+        MYSQL_PWD="$fe_root_password" mysql --connect_timeout=5 -h "$leader" -uroot -P"$query_port" -Ne 'SELECT 1'
+    fi
+
+    # 安装AuditLoader审计日志插件
+    if [ "${install_auditloader:-true}" = "true" ]; then
+        bash "$SCRIPT_DIR/auditloader_setup.sh"
+    fi
+
     # 打印集群信息
     log_info "StarRocks cluster information:"
-    if [ -n "$fe_root_password" ];then
-        mysql --connect_timeout=5 -h "$leader" -uroot -P9030 -p${fe_root_password} -e "show frontends;show backends;"
-    else
-        mysql --connect_timeout=5 -h "$leader" -uroot -P9030 -e "show frontends;show backends;"
-    fi
+    print_cluster_info
 
     log_info "StarRocks installation completed successfully"
 }

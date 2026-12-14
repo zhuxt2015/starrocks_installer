@@ -23,6 +23,13 @@ main() {
 
     read_config
     read_hosts_config
+    if [[ ${reuse_existing_ssh:-false} == true ]]; then
+        for host in "${host_list[@]}"; do
+            remote_exec "$host" "id -u '$install_user'; sudo -n true"
+        done
+        log_info "Verified existing SSH and sudo access"
+        return 0
+    fi
     check_sshpass
 
     # 处理所有服务器
@@ -34,7 +41,7 @@ main() {
         user="${server_configs[${host}_user]}"
         password="${server_configs[${host}_password]}"
         root_password="${server_configs[${host}_root_password]}"
-        use_sudo="${server_configs[${host}_use_sudo]}"
+        use_sudo="${server_configs[${host}_use_sudo]:-true}"
         
         log_info "Using configuration:"
         echo "Port: $port"

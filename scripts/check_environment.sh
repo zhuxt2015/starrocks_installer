@@ -31,8 +31,9 @@ check_node_specs() {
     log_info "Checking hardware specifications on $host"
 
     # 获取CPU核心数和内存大小
-    local cpu_cores=$(remote_exec_sudo "$host" "nproc")
-    local total_mem=$(remote_exec_sudo "$host" "free -g | awk '/^Mem:/{print \$2}'")
+    local cpu_cores total_mem
+    cpu_cores=$(remote_exec "$host" "nproc") || return 1
+    total_mem=$(remote_exec "$host" "free -g | awk '/^Mem:/{print \$2}'") || return 1
 
     if [ "$is_fe" = true ]; then
         # FE节点检查
@@ -69,14 +70,17 @@ check_ports() {
     local is_fe=$2
 
     log_info "Checking port usage on $host"
+    local listening
+    listening=$(remote_exec "$host" "ss -lnt") || return 1
 
     if [ "$is_fe" = true ]; then
         # FE节点端口检查
         for key in "${!fe_configs[@]}"; do
             port="${fe_configs[$key]}"
             if [[ -n "$port" ]] && [[ ${key,,} =~ .*_port$ ]]; then
-                if remote_exec_sudo "$host" "ss -tlnp | grep -q ':$port '"; then
-                    log_warn "[$host] FE port $port is already in use"
+                if awk -v port="$port" '$4 ~ ":" port "$" {found=1} END {exit !found}' <<< "$listening"; then
+                    log_error "[$host] FE port $port is already in use"
+                    return 1
                 else
                     log_info "[$host] FE port $port is available"
                 fi
@@ -87,8 +91,9 @@ check_ports() {
         for key in "${!be_configs[@]}"; do
             port="${be_configs[$key]}"
             if [[ -n "$port" ]] && [[ ${key,,} =~ .*_port$ ]]; then
-                if remote_exec_sudo "$host" "ss -tlnp | grep -q ':$port '"; then
-                    log_warn "[$host] BE port $port is already in use"
+                if awk -v port="$port" '$4 ~ ":" port "$" {found=1} END {exit !found}' <<< "$listening"; then
+                    log_error "[$host] BE port $port is already in use"
+                    return 1
                 else
                     log_info "[$host] BE port $port is available"
                 fi

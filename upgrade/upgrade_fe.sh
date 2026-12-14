@@ -14,6 +14,8 @@ main() {
 
     read_config
     read_fe_config
+    read_be_config
+    expected_version=$upgrade_version
     local service="fe"
     local current_version=""
     if [ -n "$leader" ]; then
@@ -25,9 +27,6 @@ main() {
         service_path="${install_path%/}/$service"
         local commands=(
             "sudo tar xf $package_filepath -C ${install_path} ${tar_sub_dir}/$service"
-            "rm -rf $service_path/lib_*"
-            "rm -rf $service_path/bin_*"
-            "rm -rf $service_path/spark-dpp_*"
             "if [ -d $service_path/lib ];then mv $service_path/lib $service_path/lib_$(date +%Y%m%d%H%M%S); fi"
             "if [ -d $service_path/bin ];then mv $service_path/bin $service_path/bin_$(date +%Y%m%d%H%M%S); fi"
             "if [ -d $service_path/spark-dpp ];then mv $service_path/spark-dpp $service_path/spark-dpp_$(date +%Y%m%d%H%M%S); fi"

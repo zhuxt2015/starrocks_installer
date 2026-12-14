@@ -1,0 +1,737 @@
+{
+  "format": 1,
+  "scale_factor": 100,
+  "replication_num": 1,
+  "templates": 99,
+  "query_count": 103,
+  "table_count": 24,
+  "source_url": "https://starrocks-public.oss-cn-zhangjiakou.aliyuncs.com/tpcds-poc-1.0.zip",
+  "queries": [
+    {
+      "id": "query01",
+      "path": "queries/query01.sql",
+      "sha256": "863469f80892e596f08af73f98a0f2a486d88d5129684db67ab05f58a55c0d28",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query01.sql",
+      "statement": 1
+    },
+    {
+      "id": "query02",
+      "path": "queries/query02.sql",
+      "sha256": "81a4620ae4f8da3a1381cf87bf8d10a5d651f4450fe4a23c7120311aa91d3cf3",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query02.sql",
+      "statement": 1
+    },
+    {
+      "id": "query03",
+      "path": "queries/query03.sql",
+      "sha256": "dd2a9902ff2bdff86ac9b8f82a13d648493bb11f339ef6bacb08c9649fce3947",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query03.sql",
+      "statement": 1
+    },
+    {
+      "id": "query04",
+      "path": "queries/query04.sql",
+      "sha256": "b81b07b06a4c0f4a4acae20b4c86aff78b9e3ce57190071713986bd038759a75",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query04.sql",
+      "statement": 1
+    },
+    {
+      "id": "query05",
+      "path": "queries/query05.sql",
+      "sha256": "91ad897e77905ba56d42a96012b55d3bef3f74238de66a0e93c7bc23f66f12be",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query05.sql",
+      "statement": 1
+    },
+    {
+      "id": "query06",
+      "path": "queries/query06.sql",
+      "sha256": "d860eb65ac0032e7479c65967e68bf17b0185249674164ec6771eefcda90b942",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query06.sql",
+      "statement": 1
+    },
+    {
+      "id": "query07",
+      "path": "queries/query07.sql",
+      "sha256": "cb3d689930db53df570bdf50593382f902aebec4985d9b259cc1521c1f6e17a3",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query07.sql",
+      "statement": 1
+    },
+    {
+      "id": "query08",
+      "path": "queries/query08.sql",
+      "sha256": "3f50cd0091805604c4154156f3ff70499e37d070b4ac923374b061ab19b976d8",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query08.sql",
+      "statement": 1
+    },
+    {
+      "id": "query09",
+      "path": "queries/query09.sql",
+      "sha256": "0b87eb2aa7ff21401e95643a72761f8e8b98a03d53d7a9e2fb382ac94841a4f2",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query09.sql",
+      "statement": 1
+    },
+    {
+      "id": "query10",
+      "path": "queries/query10.sql",
+      "sha256": "e7b08e46513396ac3740ea8d2c9534cff4154e932a14023d21b53f42b90b0d66",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query10.sql",
+      "statement": 1
+    },
+    {
+      "id": "query11",
+      "path": "queries/query11.sql",
+      "sha256": "227f9e938c714b5ee230aaa0917c006bb2ac33567b199d6b3a0e7b9e556f3af1",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query11.sql",
+      "statement": 1
+    },
+    {
+      "id": "query12",
+      "path": "queries/query12.sql",
+      "sha256": "bd929bd90e946b55988cbf751045877db247447f836d9156e1e7cb5e4e32494e",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query12.sql",
+      "statement": 1
+    },
+    {
+      "id": "query13",
+      "path": "queries/query13.sql",
+      "sha256": "78394f83b431f91d8ea47ac513bf87bf612377779635df94a867d28426d18832",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query13.sql",
+      "statement": 1
+    },
+    {
+      "id": "query14a",
+      "path": "queries/query14a.sql",
+      "sha256": "f285689ecd8a7f749feff269a56aa340e24bd8bfb68f1a2af43c31418dcfbde3",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query14.sql",
+      "statement": 1
+    },
+    {
+      "id": "query14b",
+      "path": "queries/query14b.sql",
+      "sha256": "dc9adfa50c7fccab554dc20088f2584b030140f07997b15d81538ba2bd3020a7",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query14.sql",
+      "statement": 2
+    },
+    {
+      "id": "query15",
+      "path": "queries/query15.sql",
+      "sha256": "b3a68dd38062f5955aea8a2ee974312da05fb14b0bd44fd2b5db801a0584fed3",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query15.sql",
+      "statement": 1
+    },
+    {
+      "id": "query16",
+      "path": "queries/query16.sql",
+      "sha256": "e0eeab2956eced2b79221cb3990380d7ae680d053a5f81a3aeaa30d3112fbdc0",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query16.sql",
+      "statement": 1
+    },
+    {
+      "id": "query17",
+      "path": "queries/query17.sql",
+      "sha256": "d388f8745804ca8c303945e943f958f9e3f213c54357ec9269272786990484d8",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query17.sql",
+      "statement": 1
+    },
+    {
+      "id": "query18",
+      "path": "queries/query18.sql",
+      "sha256": "527799c0be426754e0a7f2bde2c245c73234842ff3753b8d89bb20929ab855ea",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query18.sql",
+      "statement": 1
+    },
+    {
+      "id": "query19",
+      "path": "queries/query19.sql",
+      "sha256": "5b1bf7933f15b8aaeaca56f8abfcff8d5e9d1463915194a589c039cdbc5da48f",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query19.sql",
+      "statement": 1
+    },
+    {
+      "id": "query20",
+      "path": "queries/query20.sql",
+      "sha256": "5710c8c20b3e4e2ad453fb435c5b1d928dff80d3a4196fcd574ed8fc74a510ff",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query20.sql",
+      "statement": 1
+    },
+    {
+      "id": "query21",
+      "path": "queries/query21.sql",
+      "sha256": "d4fc5107593cdfa13b262b2535c4187f6fd96f8511085f0020f4afda8dcf052d",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query21.sql",
+      "statement": 1
+    },
+    {
+      "id": "query22",
+      "path": "queries/query22.sql",
+      "sha256": "a2ffe22532015e3a1cdde3736ad67232dc2ebdad432451ff3529c0ac332cb5bd",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query22.sql",
+      "statement": 1
+    },
+    {
+      "id": "query23a",
+      "path": "queries/query23a.sql",
+      "sha256": "bd96a90beb394c4ce25080be61b4b37223dd53765325c7eebd7b53000e4da278",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query23.sql",
+      "statement": 1
+    },
+    {
+      "id": "query23b",
+      "path": "queries/query23b.sql",
+      "sha256": "5b5e9e523542752d74f7eabf8f6e6bd4530f53ad7e2de1514719f7f5d0d769ed",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query23.sql",
+      "statement": 2
+    },
+    {
+      "id": "query24a",
+      "path": "queries/query24a.sql",
+      "sha256": "15cfb301eb646e741095355bf9a68eade9c1179729edc8081f8a538a1bfdb406",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query24.sql",
+      "statement": 1
+    },
+    {
+      "id": "query24b",
+      "path": "queries/query24b.sql",
+      "sha256": "d7f427ba99cf5a6201a6dda12b10fcea0ee4724c6fa941b7f33b75b72d237c9c",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query24.sql",
+      "statement": 2
+    },
+    {
+      "id": "query25",
+      "path": "queries/query25.sql",
+      "sha256": "374778dd4a5adf27fd59663ec3cbb2640a9aa8d21991f0fbc37b47635d154dfb",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query25.sql",
+      "statement": 1
+    },
+    {
+      "id": "query26",
+      "path": "queries/query26.sql",
+      "sha256": "30024d41cb674b174cbd2bad00ef22fe6327dfa033b4d3887338d149c4c40a14",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query26.sql",
+      "statement": 1
+    },
+    {
+      "id": "query27",
+      "path": "queries/query27.sql",
+      "sha256": "9364c51529f17bfcb3d1121e0c88f27b97226b4317a076240be8b67e192c7039",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query27.sql",
+      "statement": 1
+    },
+    {
+      "id": "query28",
+      "path": "queries/query28.sql",
+      "sha256": "755b159ef1fb6f9cf947c196d6042470772ad6391d565fdfe7a4b1282f928a38",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query28.sql",
+      "statement": 1
+    },
+    {
+      "id": "query29",
+      "path": "queries/query29.sql",
+      "sha256": "d140d6378fcb07778bb0a6349dd21f6cb86c77d6cb35184bd38867178b8a07f2",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query29.sql",
+      "statement": 1
+    },
+    {
+      "id": "query30",
+      "path": "queries/query30.sql",
+      "sha256": "5f266b3b8c29d01b6ff617eed1b519da903c1b32e3e239cfc4b07c94979c224c",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query30.sql",
+      "statement": 1
+    },
+    {
+      "id": "query31",
+      "path": "queries/query31.sql",
+      "sha256": "46731ca347432df4f37dc110e7c8035ba969130a699ff8e96052597dc1cbaf45",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query31.sql",
+      "statement": 1
+    },
+    {
+      "id": "query32",
+      "path": "queries/query32.sql",
+      "sha256": "9bcb5b9275515caae62828b46e1bb5b11d8845fdbe2e914b07df7b517e85b9e9",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query32.sql",
+      "statement": 1
+    },
+    {
+      "id": "query33",
+      "path": "queries/query33.sql",
+      "sha256": "0e60e43549f624be924d69ef24817b7d8d78e345f07c8d2017c783220787ed30",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query33.sql",
+      "statement": 1
+    },
+    {
+      "id": "query34",
+      "path": "queries/query34.sql",
+      "sha256": "7f44d89c1c7648133418f361716bb190ee5cf9a251564885318bf2cd43270b14",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query34.sql",
+      "statement": 1
+    },
+    {
+      "id": "query35",
+      "path": "queries/query35.sql",
+      "sha256": "2f55655b254c3c11a27b4309923ff713561e8d879beaa2d9ca1a832052787b7a",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query35.sql",
+      "statement": 1
+    },
+    {
+      "id": "query36",
+      "path": "queries/query36.sql",
+      "sha256": "10c97a61dfd2b20bf3052ad4d8fbed6cae34360a01c8a5af00dd14e1fe2c5531",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query36.sql",
+      "statement": 1
+    },
+    {
+      "id": "query37",
+      "path": "queries/query37.sql",
+      "sha256": "3c445f87f23a597da840d05a9d629cc2918030e0f6e1890dfac9a8c00aa96ce6",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query37.sql",
+      "statement": 1
+    },
+    {
+      "id": "query38",
+      "path": "queries/query38.sql",
+      "sha256": "c96b397a736534cda7700d8645b1b381aeed2c85c0cfeee5b760b85ecf48a6fc",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query38.sql",
+      "statement": 1
+    },
+    {
+      "id": "query39a",
+      "path": "queries/query39a.sql",
+      "sha256": "e318343e444fc00b99726fc93b1ed03a8612bfab7c8d1036a7d77d7807701d9f",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query39.sql",
+      "statement": 1
+    },
+    {
+      "id": "query39b",
+      "path": "queries/query39b.sql",
+      "sha256": "618eb59f40a51e1d6d3d88e2aba0fe6084486355c13f6a874659cc175adfd47f",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query39.sql",
+      "statement": 2
+    },
+    {
+      "id": "query40",
+      "path": "queries/query40.sql",
+      "sha256": "f802bb6fd213ba2040a1bf2c859c6da8ba8147bb5ab891788f4057cce963f881",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query40.sql",
+      "statement": 1
+    },
+    {
+      "id": "query41",
+      "path": "queries/query41.sql",
+      "sha256": "fd114f74eda31ae1205ebbc015377ac10d7fc07fbabc061562d76e61b5795f69",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query41.sql",
+      "statement": 1
+    },
+    {
+      "id": "query42",
+      "path": "queries/query42.sql",
+      "sha256": "17e1c934a074fce3b65d6010374d8dfe5fe9be8520c2d1ed55138d678b28aa88",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query42.sql",
+      "statement": 1
+    },
+    {
+      "id": "query43",
+      "path": "queries/query43.sql",
+      "sha256": "03aeba9f3405262d14cd49cb28af11c3599bfd5f4fc4a429a5a4dda4e1f2ef2a",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query43.sql",
+      "statement": 1
+    },
+    {
+      "id": "query44",
+      "path": "queries/query44.sql",
+      "sha256": "913202d3194f04f3a7a721f14e8c4b5952e559ede0f2ba5479ca2879dcce081a",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query44.sql",
+      "statement": 1
+    },
+    {
+      "id": "query45",
+      "path": "queries/query45.sql",
+      "sha256": "97bcbd45d4a3efb2cdaef97b9ebb45edf67b7d3d6f6241a7f2410351d31b41b2",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query45.sql",
+      "statement": 1
+    },
+    {
+      "id": "query46",
+      "path": "queries/query46.sql",
+      "sha256": "2043a76863ed3587bb2da7fde2a17facaaed35bd07bb06baccd7a362d7022b2a",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query46.sql",
+      "statement": 1
+    },
+    {
+      "id": "query47",
+      "path": "queries/query47.sql",
+      "sha256": "59af8bec111f6f8a213d317b4ac3a0a65d3a78c634b69d846f00b416cf1e7840",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query47.sql",
+      "statement": 1
+    },
+    {
+      "id": "query48",
+      "path": "queries/query48.sql",
+      "sha256": "2ff2b2d480f7747e8faa20d62490086062de51e278fcfd9316c2a5e2e68e28d0",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query48.sql",
+      "statement": 1
+    },
+    {
+      "id": "query49",
+      "path": "queries/query49.sql",
+      "sha256": "839518634e5632b9d18102f1ac68dd2beca28cebfd9a4fc6748790d84ff1f9e1",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query49.sql",
+      "statement": 1
+    },
+    {
+      "id": "query50",
+      "path": "queries/query50.sql",
+      "sha256": "ff3fb3b1482dc6c80fd2840ee924079ab575a2e34ad3b328fbacf2a1a3aa8c4c",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query50.sql",
+      "statement": 1
+    },
+    {
+      "id": "query51",
+      "path": "queries/query51.sql",
+      "sha256": "f2d5a941fd74d808302fd99b03e465bb1a1cd5346b02a32977f25a024a425870",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query51.sql",
+      "statement": 1
+    },
+    {
+      "id": "query52",
+      "path": "queries/query52.sql",
+      "sha256": "4481d7329beb2ce87f86e53307a1797ffab913eac3d8a5656918e11a5466bbc2",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query52.sql",
+      "statement": 1
+    },
+    {
+      "id": "query53",
+      "path": "queries/query53.sql",
+      "sha256": "21fcb81c3755fc09060da91762124244256929a71d128790d3ba5f84acdbe374",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query53.sql",
+      "statement": 1
+    },
+    {
+      "id": "query54",
+      "path": "queries/query54.sql",
+      "sha256": "e514f6133d286074f42c2e8b179da26f7b9a07a41fca457f032176806a032146",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query54.sql",
+      "statement": 1
+    },
+    {
+      "id": "query55",
+      "path": "queries/query55.sql",
+      "sha256": "b051c40d3b6c6dbe5cf89552291a66d6f7b044891d4f623ee5318335e4e31e3d",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query55.sql",
+      "statement": 1
+    },
+    {
+      "id": "query56",
+      "path": "queries/query56.sql",
+      "sha256": "55b73cd7d33dd48c6cf158f705253ff2e1ed67b94264aa4233d9fdebd8d0a470",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query56.sql",
+      "statement": 1
+    },
+    {
+      "id": "query57",
+      "path": "queries/query57.sql",
+      "sha256": "47b2383414ff0baa27591ea2b6d47321e38a71afad585334eb44cda0c3c987cc",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query57.sql",
+      "statement": 1
+    },
+    {
+      "id": "query58",
+      "path": "queries/query58.sql",
+      "sha256": "ef8c41447e1f8e7b8e04c50963266c78db9051395682f8501e015426eb4918bc",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query58.sql",
+      "statement": 1
+    },
+    {
+      "id": "query59",
+      "path": "queries/query59.sql",
+      "sha256": "a8b36ae9ffa58f15d40f865c32bf3b34bed794e7e72b4e1b1ffdeb620dd19cac",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query59.sql",
+      "statement": 1
+    },
+    {
+      "id": "query60",
+      "path": "queries/query60.sql",
+      "sha256": "7ae4e3ba7cc2ae7697135ce6e4dd0650f5d6ee1fafb071fc72ad066787d3e9e2",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query60.sql",
+      "statement": 1
+    },
+    {
+      "id": "query61",
+      "path": "queries/query61.sql",
+      "sha256": "91fb5c1ce1776d1910c516d4f01a0b3e9f012d123f1f0c811e0c3d01eb710c98",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query61.sql",
+      "statement": 1
+    },
+    {
+      "id": "query62",
+      "path": "queries/query62.sql",
+      "sha256": "b3ac3ff3bfaa33cafab3ff36efba4a7bfca1404ec8737f699ae11c749b89abdb",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query62.sql",
+      "statement": 1
+    },
+    {
+      "id": "query63",
+      "path": "queries/query63.sql",
+      "sha256": "8de65e2d5d25d86de136bb3318598b35122acb42e99c422026de2548b2d3b554",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query63.sql",
+      "statement": 1
+    },
+    {
+      "id": "query64",
+      "path": "queries/query64.sql",
+      "sha256": "3c77a974575d9cafcf69bb89741f1cc92af9a4bd3bdc1f64c6bfbd35e24d27f6",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query64.sql",
+      "statement": 1
+    },
+    {
+      "id": "query65",
+      "path": "queries/query65.sql",
+      "sha256": "34bec2319876a6b4efaeca1255e748db3fdd05a106c5b0d7757d62fb3e582d20",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query65.sql",
+      "statement": 1
+    },
+    {
+      "id": "query66",
+      "path": "queries/query66.sql",
+      "sha256": "934aa56cf4693c0ae4ea06e405f96c1b57d4dbe0fad8bd5c0174a5911bbd3e69",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query66.sql",
+      "statement": 1
+    },
+    {
+      "id": "query67",
+      "path": "queries/query67.sql",
+      "sha256": "ca3cf9367fb70b96774d871e2416d9c73bb8e3006f7c84fc9585b4aae729c991",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query67.sql",
+      "statement": 1
+    },
+    {
+      "id": "query68",
+      "path": "queries/query68.sql",
+      "sha256": "d60ebc9f0003a98ffe467c0dff9f8d9e888de6bb340b7631a7a93bc15046610d",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query68.sql",
+      "statement": 1
+    },
+    {
+      "id": "query69",
+      "path": "queries/query69.sql",
+      "sha256": "e86a9eca11403f53c02a3a406b77e90d0bd7fbb8d9fd68dcf89b452b10b5eab5",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query69.sql",
+      "statement": 1
+    },
+    {
+      "id": "query70",
+      "path": "queries/query70.sql",
+      "sha256": "cf4ade8fbf145e8835f349ea45a1c06f872cfc08c1eb90da6d6eb443b5038135",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query70.sql",
+      "statement": 1
+    },
+    {
+      "id": "query71",
+      "path": "queries/query71.sql",
+      "sha256": "d8a47962998a807559ae3a6f5f100da06570a713ca57f5618b6610306c05d900",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query71.sql",
+      "statement": 1
+    },
+    {
+      "id": "query72",
+      "path": "queries/query72.sql",
+      "sha256": "7b522e13692d140e655aacd93d128da488f9968986210a24735d93f62cca49f0",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query72.sql",
+      "statement": 1
+    },
+    {
+      "id": "query73",
+      "path": "queries/query73.sql",
+      "sha256": "8c2f0454c333b8e95571b5a58ebcc8452bd05871a8ff711790d5760cd12e4baa",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query73.sql",
+      "statement": 1
+    },
+    {
+      "id": "query74",
+      "path": "queries/query74.sql",
+      "sha256": "a82a50340c7c3f2d1196b7ef1ebd178a76af7895f9cf286291d67671457a0e0c",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query74.sql",
+      "statement": 1
+    },
+    {
+      "id": "query75",
+      "path": "queries/query75.sql",
+      "sha256": "f045ac055204c02399151b321cda5bd4ee2ac93ee6a4e4a9d9e598bfcf6fcb93",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query75.sql",
+      "statement": 1
+    },
+    {
+      "id": "query76",
+      "path": "queries/query76.sql",
+      "sha256": "97e5fb9d51be567422c652cbc3ea6285901b162b22814ebc6247e01ea7a40146",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query76.sql",
+      "statement": 1
+    },
+    {
+      "id": "query77",
+      "path": "queries/query77.sql",
+      "sha256": "99ca71f5881e5408e2bd21d65ffe08ce493cd5863272822d4ebd52cb9362e89f",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query77.sql",
+      "statement": 1
+    },
+    {
+      "id": "query78",
+      "path": "queries/query78.sql",
+      "sha256": "092170b0f3b309dc5e9edd21a8018dcc453262b80feeaa76c1d28db2bab13924",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query78.sql",
+      "statement": 1
+    },
+    {
+      "id": "query79",
+      "path": "queries/query79.sql",
+      "sha256": "d33f278e39de4374e922dd17af69c73497d2ede64e952ba44009d6eebb926cbc",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query79.sql",
+      "statement": 1
+    },
+    {
+      "id": "query80",
+      "path": "queries/query80.sql",
+      "sha256": "613e62069e6dc652ccf5b01926bdb3c80330c2904cf57cf7036ced3a31def150",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query80.sql",
+      "statement": 1
+    },
+    {
+      "id": "query81",
+      "path": "queries/query81.sql",
+      "sha256": "6f0a323d1f70f203b0018f87581ffb8500822ba8dba0a03a2b4f25f5838365b3",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query81.sql",
+      "statement": 1
+    },
+    {
+      "id": "query82",
+      "path": "queries/query82.sql",
+      "sha256": "dc3c0342e0c1735b617c7b185fc7edc55b94ef392c2cd02ff979d4f593b12ab6",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query82.sql",
+      "statement": 1
+    },
+    {
+      "id": "query83",
+      "path": "queries/query83.sql",
+      "sha256": "b061cd5175b9ff3c28b72e8b3db6e83bbe8ab9732151ef413e02477d3785f68e",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query83.sql",
+      "statement": 1
+    },
+    {
+      "id": "query84",
+      "path": "queries/query84.sql",
+      "sha256": "29b2ad76631dcc748cee2a0e210eb92516122176f094334bbebf01f235c70aa3",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query84.sql",
+      "statement": 1
+    },
+    {
+      "id": "query85",
+      "path": "queries/query85.sql",
+      "sha256": "28586525b8c5387c9516b4d6c0d3775f8d4e4b14dc873a5dfc3c4ed205e49d7b",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query85.sql",
+      "statement": 1
+    },
+    {
+      "id": "query86",
+      "path": "queries/query86.sql",
+      "sha256": "e83bad4654c553775724f32488fc16021689211c8312ef32fd5d55a8f845348f",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query86.sql",
+      "statement": 1
+    },
+    {
+      "id": "query87",
+      "path": "queries/query87.sql",
+      "sha256": "e5b05ea4c2f553bb731de1d1fdb334b5cd583f60b777f964fdb4ee61dc06e769",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query87.sql",
+      "statement": 1
+    },
+    {
+      "id": "query88",
+      "path": "queries/query88.sql",
+      "sha256": "1508de7814528efb0bc764592d0efa6c644df28e40e29c0f420caf24c83c8776",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query88.sql",
+      "statement": 1
+    },
+    {
+      "id": "query89",
+      "path": "queries/query89.sql",
+      "sha256": "92e936525223db339a1850046826b286d918daff463dad5006564447c8816eed",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query89.sql",
+      "statement": 1
+    },
+    {
+      "id": "query90",
+      "path": "queries/query90.sql",
+      "sha256": "9c092b334b2cb5df6c1e5e61401280a7cebe6e681dddda5f26fdca4e8516f45d",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query90.sql",
+      "statement": 1
+    },
+    {
+      "id": "query91",
+      "path": "queries/query91.sql",
+      "sha256": "5e0d9f7e80fea099c89c6ce7c02fde824bd9d3704dc62f0fcc3e43a694f87ff9",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query91.sql",
+      "statement": 1
+    },
+    {
+      "id": "query92",
+      "path": "queries/query92.sql",
+      "sha256": "712a47c5e01c57d2b50a4b89a1ccde56d3e09b93fbceb8c6ba0034e9276b560d",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query92.sql",
+      "statement": 1
+    },
+    {
+      "id": "query93",
+      "path": "queries/query93.sql",
+      "sha256": "4d504657f54ca68e0f41c6c38d1299e174afb2de14e557c9a9af8575d6171cfe",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query93.sql",
+      "statement": 1
+    },
+    {
+      "id": "query94",
+      "path": "queries/query94.sql",
+      "sha256": "06480cbf110e3f70b823ddd8cb65afb6e77aa654bc512be1d44cb30865a04fb1",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query94.sql",
+      "statement": 1
+    },
+    {
+      "id": "query95",
+      "path": "queries/query95.sql",
+      "sha256": "23c15f7fdf8b35d74dad1478ccadfeb7bdb78d2d5d9b9f070256fe2613d9777d",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query95.sql",
+      "statement": 1
+    },
+    {
+      "id": "query96",
+      "path": "queries/query96.sql",
+      "sha256": "8e71c786cbdfeeb40535ee6c3f095a40e637790a7de117a4d4a9d3933de46d8c",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query96.sql",
+      "statement": 1
+    },
+    {
+      "id": "query97",
+      "path": "queries/query97.sql",
+      "sha256": "58beba3af040b2d241c61a4c6d55bf94941112eef317c07731d3e06f4032ebf6",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query97.sql",
+      "statement": 1
+    },
+    {
+      "id": "query98",
+      "path": "queries/query98.sql",
+      "sha256": "a7e01f763b9200296a60581d81f287ed5caa3a0445be407d5bc6de24d8dc33fd",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query98.sql",
+      "statement": 1
+    },
+    {
+      "id": "query99",
+      "path": "queries/query99.sql",
+      "sha256": "98baeb63f05aaf644fd471a2a09ca59fc96df061b7960cee384c6fec1fcc58fb",
+      "source": "tpcds-poc-1.0/sql/tpcds/query/tpcds/query99.sql",
+      "statement": 1
+    }
+  ],
+  "assets": {
+    "tpcds-poc-1.0.zip": "2b82d8be02780ab058f9b9d4d8e6da38cd6c4c4c5bfa5eebdc763880f2a275f8",
+    "ddl_sf100.sql": "36334e4fa4288323251e287999e1cad6d6d9fd0fb2641ff304afd170dac2ae60",
+    "load_columns.json": "fe40d4cce1926021a8c1a8c038a2e20c3e55d99a2d9d3b3ac4965a745cec49d1"
+  }
+}
