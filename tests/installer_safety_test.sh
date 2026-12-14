@@ -32,7 +32,8 @@ backend=192.0.2.10,192.0.2.11,192.0.2.12
 install_path=/opt/starrocks
 package_filename=StarRocks-${starrocks_version}-centos-amd64.tar.gz
 package_path=/tmp/starrocks-pkg
-starrocks_version=3.5.16
+starrocks_version=3.3.22
+fe_root_password=
 online_install=false
 reuse_existing_ssh=true
 initialize_system=false
@@ -44,12 +45,27 @@ cat > "$work/config/hosts.properties" <<'EOF'
 EOF
 cat > "$work/config/fe.conf" <<'EOF'
 priority_networks = 192.0.2.0/24
-JAVA_OPTS = -Dlog4j2.formatMsgNoLookups=true -Xmx8g -XX:+UseG1GC
+http_port = 8030
+rpc_port = 9020
+query_port = 9030
+edit_log_port = 9010
+LOG_DIR = /opt/starrocks/log/fe
+sys_log_dir = /opt/starrocks/log/fe
+audit_log_dir = /opt/starrocks/log/fe
 meta_dir = /opt/starrocks/meta
+JAVA_OPTS = -Dlog4j2.formatMsgNoLookups=true -Xmx8g -XX:+UseG1GC
+JAVA_OPTS_FOR_JDK_11 = -Dlog4j2.formatMsgNoLookups=true -Xmx8g -XX:+UseG1GC
 EOF
 cat > "$work/config/be.conf" <<'EOF'
 priority_networks = 192.0.2.0/24
+be_port = 9060
+be_http_port = 8040
+heartbeat_service_port = 9050
+brpc_port = 8060
 storage_root_path = /data/storage,medium:HDD
+sys_log_dir = /opt/starrocks/log/be
+spill_local_storage_dir = /opt/starrocks/spill
+mem_limit = 40%
 EOF
 setup_config_file="$work/config/config.properties"
 hosts_config_file="$work/config/hosts.properties"
