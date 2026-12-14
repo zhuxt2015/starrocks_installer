@@ -60,6 +60,8 @@ spill/
 *.jks
 
 # 编译产物
+__pycache__/
+*.py[cod]
 *.class
 *.jar
 target/
@@ -69,3 +71,9 @@ build/
 .env
 .env.local
 .env.*.local
+# 本地服务器凭据与私有运维产物
+starrocks-account.txt
+reports/
+WORKLOG.md
+config/test-*/
+

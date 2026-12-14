@@ -14,47 +14,73 @@ main() {
 
     read_config
     read_fe_config
+    read_be_config
+    expected_version=$downgrade_version
+    local backup_tag="$(date +%Y%m%d%H%M%S)-$$"
     local service="fe"
     local current_version=""
     if [ -n "$leader" ]; then
         log_info "Downgrade all ${service^^} to new version $downgrade_version"
-        package_filename="StarRocks-${upgrade_version}-centos-amd64.tar.gz"
+        package_filename="StarRocks-${downgrade_version}-centos-amd64.tar.gz"
         package_filepath="${package_path%/}/$package_filename"
+        downgrade_refresh_fe
+        # Reject the entire batch before snapshot or stopping any node.
+        for host in "${fe_ip[@]}"; do
+            local node_state
+            node_state=$(downgrade_node_remote "$host" fe status)
+            if [[ $node_state == pending ]]; then
+                [[ ${STARROCKS_DOWNGRADE_FROZEN:-} == "$downgrade_version" ]] || return 1
+                continue
+            fi
+            current_version=$(get_current_version "$host" "$service")
+            current_version=${current_version%%-*}
+            if [[ $current_version == "$downgrade_version" ]]; then
+                check_service_status "$host" "$service"
+                continue
+            fi
+            check_downgrade_version "$current_version" "$downgrade_version"
+        done
         download_package "$downgrade_version"
-        tar_sub_dir=${package_filename%.tar.gz}
-        service_path="${install_path%/}/$service"
-        local commands=(
-            "sudo tar xf $package_filepath -C ${install_path} ${tar_sub_dir}/$service"
-            "rm -rf $service_path/lib_*"
-            "rm -rf $service_path/bin_*"
-            "rm -rf $service_path/spark-dpp_*"
-            "if [ -d $service_path/lib ];then mv $service_path/lib $service_path/lib_$(date +%Y%m%d%H%M%S); fi"
-            "if [ -d $service_path/bin ];then mv $service_path/bin $service_path/bin_$(date +%Y%m%d%H%M%S); fi"
-            "if [ -d $service_path/spark-dpp ];then mv $service_path/spark-dpp $service_path/spark-dpp_$(date +%Y%m%d%H%M%S); fi"
-            "cp -r ${install_path%/}/${tar_sub_dir}/${service}/lib $service_path/"
-            "cp -r ${install_path%/}/${tar_sub_dir}/${service}/bin $service_path/"
-            "cp -r ${install_path%/}/${tar_sub_dir}/${service}/spark-dpp $service_path/"
-            "sudo rm -rf ${install_path%/}/${tar_sub_dir}"
-        )
-
-        get_fe_ip
-        # 先升级follower，再升级leader
-        if [ "${#fe_ip[@]}" -gt 0 ];then
+        downgrade_validate_package fe
+        local digest
+        digest=$(sha256sum "$package_filepath" | awk '{print $1}')
+        # Resume recovery of dead FEs belongs to the frozen full coordinator.
+        create_image_file
+        local state selected rc rounds=0 limit=$(( ${#fe_ip[@]} * 3 + 1 ))
+        while (( rounds < limit )); do
+            rounds=$((rounds+1))
+            downgrade_refresh_fe
+            selected=''
             for host in "${fe_ip[@]}"; do
-                current_version=$(get_current_version "$host" "$service")
-                current_version=${current_version%-*}
-                if ! check_downgrade_version "$current_version" "$downgrade_version"; then
+                state=$(downgrade_node_remote "$host" fe status)
+                current_version=$downgrade_version
+                if [[ $state != pending ]]; then
+                    current_version=$(get_current_version "$host" fe)
+                    current_version=${current_version%%-*}
+                fi
+                if [[ $current_version == "$downgrade_version" && $state != pending ]]; then
+                    check_service_status "$host" fe
                     continue
                 fi
-                log_info "Downgrade $host ${service^^} from version $current_version to version $downgrade_version"
-                distribute_install_file "$host"
-                stop_service "$host" "$service"
-                # 备份和替换文件
-                log_info "Backup and replace ${service^^} files on $host"
-                loop_remote_exec "$host" "${commands[@]}"
-                start_service "$host" "$service"
-                check_service_status "$host" "$service"
+                if [[ $state == pending && ${STARROCKS_DOWNGRADE_FROZEN:-} != "$downgrade_version" ]]; then
+                    log_error "Pending FE ledger requires frozen full-cluster all/resume"
+                    return 1
+                fi
+                [[ $current_version == "$downgrade_version" ]] || check_downgrade_version "$current_version" "$downgrade_version"
+                selected=$host
+                break
             done
+            [[ -n $selected ]] || break
+            distribute_install_file "$selected"
+            downgrade_node_remote "$selected" fe stage "$backup_tag" "$digest"
+            rc=0
+            downgrade_node_run "$selected" fe || rc=$?
+            if (( rc == 75 )); then continue; fi
+            (( rc == 0 )) || return "$rc"
+        done
+        if [[ -n $selected ]]; then
+            log_error "FE role changes prevented completing the downgrade"
+            return 1
         fi
     fi
     #打印集群信息

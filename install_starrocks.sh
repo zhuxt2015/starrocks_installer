@@ -6,14 +6,22 @@
 # 3. 环境初始化
 # 4. 部署
 ###################################################
-set -eu
+set -euo pipefail
 START_TIME=$(date +%s)
 
-source scripts/log.sh
-bash scripts/passwordless.sh
-bash scripts/check_environment.sh
-bash scripts/init_environment.sh
-bash scripts/deploy.sh
+INSTALLER_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$INSTALLER_DIR/scripts/log.sh"
+source "$INSTALLER_DIR/scripts/common.sh"
+read_config
+read_fe_config
+read_be_config
+bash "$INSTALLER_DIR/scripts/passwordless.sh"
+check_install_targets
+bash "$INSTALLER_DIR/scripts/check_environment.sh"
+if [[ ${initialize_system:-true} == true ]]; then
+    bash "$INSTALLER_DIR/scripts/init_environment.sh"
+fi
+bash "$INSTALLER_DIR/scripts/deploy.sh"
 # 计算安装时长
 END_TIME=$(date +%s)
 DURATION=$((END_TIME - START_TIME))
@@ -30,8 +38,8 @@ log_info "Start BE service: sudo systemctl stop starrocks_be"
 log_info "Check BE service status: sudo systemctl status starrocks_be"
 log_info "Restart BE service: sudo systemctl restart starrocks_be"
 
-log_info "Start Cluster: bash ./start_cluster.sh"
-log_info "Stop Cluster: bash ./stop_cluster.sh"
-log_info "Upgrade Cluster: bash ./upgrade/upgrade_cluster.sh"
-log_info "Download Cluster: bash ./downgrade/downgrade_cluster.sh"
+log_info "Start Cluster: bash ./cluster.sh start all"
+log_info "Stop Cluster: bash ./cluster.sh stop all"
+log_info "Upgrade Cluster: bash ./upgrade/upgrade.sh all"
+log_info "Download Cluster: bash ./downgrade/downgrade.sh all"
 log_info "uninstall Cluster: bash ./uninstall.sh"
